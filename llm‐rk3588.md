@@ -10,7 +10,7 @@ Environment setup
 
 * Download and install libmali-g610.so
 
-    cd /usr/lib && sudo wget https://github.com/JeffyCN/mirrors/raw/libmali/lib/aarch64-linux-gnu/libmali-valhall-g610-g6p0-x11-wayland-gbm.so
+`cd /usr/lib && sudo wget https://github.com/JeffyCN/mirrors/raw/libmali/lib/aarch64-linux-gnu/libmali-valhall-g610-g6p0-x11-wayland-gbm.so`
 
 Check if file mali_csffw.bin exist under path /lib/firmware by running ls /lib/firmware
 
