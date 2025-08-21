@@ -51,7 +51,7 @@ MLC LLM is a universal deployment solution that allows efficient CPU/GPU code ge
     Troubleshooting
     References
 
-#Prerequisites
+# Prerequisites
 
 Before beginning the installation process, ensure that you have:
 
@@ -60,7 +60,7 @@ Before beginning the installation process, ensure that you have:
 * Basic knowledge of using the Linux command line
 * Physical access to the RK3588 for setup
 
-#OpenCL SDK Installation
+# OpenCL SDK Installation
 
 The OpenCL SDK is essential if you plan to build your own models for the OpenCL backend. Follow the steps below to install the OpenCL SDK:
 
@@ -86,7 +86,7 @@ Boot RK3588:
 
 Insert the SD card into your RK3588 and power it on. Follow the on-screen instructions to complete the initial setup.
 
-#Installing Mali GPU Driver
+# Installing Mali GPU Driver
 
 To enable the Mali GPU for OpenCL operations, install the Mali GPU driver.
 
@@ -106,7 +106,7 @@ If the file does not exist, download it:
 
     sudo wget https://github.com/JeffyCN/mirrors/raw/libmali/firmware/g610/mali_csffw.bin
 
-#Configuring OpenCL ICD Loader
+# Configuring OpenCL ICD Loader
 
 Set up the OpenCL Installable Client Driver (ICD) loader to recognize the Mali GPU.
 
@@ -126,19 +126,19 @@ Add Mali ICD Configuration:
 
     echo "/usr/lib/libmali-g610.so" | sudo tee /etc/OpenCL/vendors/mali.icd
 
-#Installing OpenCL Libraries
+# Installing OpenCL Libraries
 
 Install the OpenCL development libraries required for compiling OpenCL applications.
 
     sudo apt install ocl-icd-opencl-dev -y
 
-#Installing Dependencies
+# Installing Dependencies
 
 Install necessary dependencies for the Mali OpenCL backend.
 
     sudo apt install libxcb-dri2-0 libxcb-dri3-0 libwayland-client0 libwayland-server0 libx11-xcb1 -y
 
-#Verifying Installation with clinfo
+# Verifying Installation with clinfo
 
 Install clinfo:
     sudo apt install clinfo -y
@@ -159,7 +159,7 @@ Look for GPU information similar to the following in the output:
 
     This output confirms that the OpenCL runtime and Mali GPU driver are correctly installed and recognized by the system.
 
-#Troubleshooting
+# Troubleshooting
 
 If you encounter issues during the installation process, consider the following steps:
 
@@ -168,15 +168,15 @@ Verify File Downloads: Re-download any files if the download was interrupted or 
 Review Command Outputs: Carefully read any error messages during command execution to identify missing dependencies or permissions issues.
 Consult Logs: Check system logs for detailed error information using dmesg or reviewing logs in /var/log/.
 
-#References
+# References
 
-    OpenCL SDK GitHub Repository
-    MLC LLM GitHub Repository
-    Ubuntu Rockchip Releases
-    Mali GPU Drivers
-    Orange Pi Official Website
-    clinfo Documentation
-    Ubuntu Official Documentation
+* OpenCL SDK GitHub Repository
+* MLC LLM GitHub Repository
+* Ubuntu Rockchip Releases
+* Mali GPU Drivers
+* Orange Pi Official Website
+* clinfo Documentation
+* Ubuntu Official Documentation
 
 By following this comprehensive guide, you should be able to successfully set up GPU drivers and SDKs on your RK3588, enabling efficient OpenCL backend operations with MLC LLM.
 
