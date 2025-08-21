@@ -97,37 +97,42 @@ To enable the Mali GPU for OpenCL operations, install the Mali GPU driver.
 Ensure Firmware File Exists:
 
 Verify if mali_csffw.bin exists in the /lib/firmware directory:
-cd /lib/firmware
-ls mali_csffw.bin
+
+ cd /lib/firmware
+ ls mali_csffw.bin
 
 If the file does not exist, download it:
-sudo wget https://github.com/JeffyCN/mirrors/raw/libmali/firmware/g610/mali_csffw.bin
+
+ sudo wget https://github.com/JeffyCN/mirrors/raw/libmali/firmware/g610/mali_csffw.bin
+
 #Configuring OpenCL ICD Loader
 
 Set up the OpenCL Installable Client Driver (ICD) loader to recognize the Mali GPU.
 
-    Update Package List:
+Update Package List:
     sudo apt update
 
 Install Mesa OpenCL ICD:
-sudo apt install mesa-opencl-icd -y
+ sudo apt install mesa-opencl-icd -y
 
 Create OpenCL Vendors Directory:
-sudo mkdir -p /etc/OpenCL/vendors
+ sudo mkdir -p /etc/OpenCL/vendors
 
 Add Mali ICD Configuration:
-echo "/usr/lib/libmali-g610.so" | sudo tee /etc/OpenCL/vendors/mali.icd
+ echo "/usr/lib/libmali-g610.so" | sudo tee /etc/OpenCL/vendors/mali.icd
+
 #Installing OpenCL Libraries
 
 Install the OpenCL development libraries required for compiling OpenCL applications.
-sudo apt install ocl-icd-opencl-dev -y
+ sudo apt install ocl-icd-opencl-dev -y
+
 #Installing Dependencies
 
 Install necessary dependencies for the Mali OpenCL backend.
-sudo apt install libxcb-dri2-0 libxcb-dri3-0 libwayland-client0 libwayland-server0 libx11-xcb1 -y
+ sudo apt install libxcb-dri2-0 libxcb-dri3-0 libwayland-client0 libwayland-server0 libx11-xcb1 -y
 #Verifying Installation with clinfo
 
-    Install clinfo:
+Install clinfo:
     sudo apt install clinfo -y
 
 Run clinfo to Validate Installation:
