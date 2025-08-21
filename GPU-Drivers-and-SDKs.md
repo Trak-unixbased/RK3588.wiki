@@ -16,7 +16,7 @@ Table of Contents
 
         [Orange Pi 5 (RK3588 based SBC)](https://llm.mlc.ai/docs/install/gpu.html#orange-pi-5-rk3588-based-sbc)
 
-# MLC LLM is a universal deployment solution that allows efficient CPU/GPU code generation without AutoTVM-based performance tuning. This section focuses on generic GPU environment setup and troubleshooting.
+MLC LLM is a universal deployment solution that allows efficient CPU/GPU code generation without AutoTVM-based performance tuning. This section focuses on generic GPU environment setup and troubleshooting.
 
 # [CUDA](https://llm.mlc.ai/docs/install/gpu.html#id9)[¶](https://llm.mlc.ai/docs/install/gpu.html#cuda)
 
