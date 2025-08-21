@@ -19,23 +19,24 @@ Tags: linux hardware>rockchip
     Troubleshooting
     References
 
-camera_engine_rkaiq_rk3562_arm64.deb
-camera_engine_rkaiq_rk3568_arm64.deb
-camera_engine_rkaiq_rk3588_arm64.deb
-camera_engine_rkisp_v2.3.0_arm64.deb
-libmali-bifrost-g31-g13p0-x11-gbm_1.9-1_arm64.deb
-libmali-bifrost-g31-g13p0-x11-gbm-dbgsym_1.9-1_arm64.deb
-libmali-bifrost-g52-g13p0-x11-gbm_1.9-1_arm64.deb
-libmali-bifrost-g52-g13p0-x11-gbm-dbgsym_1.9-1_arm64.deb
-libmali-midgard-t86x-r18p0-x11-gbm_1.9-1_arm64.deb
-libmali-midgard-t86x-r18p0-x11-gbm-dbgsym_1.9-1_arm64.deb
-libmali-utgard-450-r7p0-x11-gbm_1.9-1_arm64.deb
-libmali-utgard-450-r7p0-x11-gbm-dbgsym_1.9-1_arm64.deb
-libmali-valhall-g610-g13p0-x11-gbm_1.9-1_arm64.deb
-libmali-valhall-g610-g13p0-x11-gbm-dbgsym_1.9-1_arm64.deb
-rknpu2.tar
+* camera_engine_rkaiq_rk3562_arm64.deb
+* camera_engine_rkaiq_rk3568_arm64.deb
+* camera_engine_rkaiq_rk3588_arm64.deb
+* camera_engine_rkisp_v2.3.0_arm64.deb
+* libmali-bifrost-g31-g13p0-x11-gbm_1.9-1_arm64.deb
+* libmali-bifrost-g31-g13p0-x11-gbm-dbgsym_1.9-1_arm64.deb
+* libmali-bifrost-g52-g13p0-x11-gbm_1.9-1_arm64.deb
+* libmali-bifrost-g52-g13p0-x11-gbm-dbgsym_1.9-1_arm64.deb
+* libmali-midgard-t86x-r18p0-x11-gbm_1.9-1_arm64.deb
+* libmali-midgard-t86x-r18p0-x11-gbm-dbgsym_1.9-1_arm64.deb
+* libmali-utgard-450-r7p0-x11-gbm_1.9-1_arm64.deb
+* libmali-utgard-450-r7p0-x11-gbm-dbgsym_1.9-1_arm64.deb
+* libmali-valhall-g610-g13p0-x11-gbm_1.9-1_arm64.deb
+* libmali-valhall-g610-g13p0-x11-gbm-dbgsym_1.9-1_arm64.deb
+* rknpu2.tar
 
 MLC LLM is a universal deployment solution that allows efficient CPU/GPU code generation without AutoTVM-based performance tuning. This guide focuses on setting up a generic GPU environment and troubleshooting common issues on the RK3588 (RK3588 based SBC).
+
 #Table of Contents
 
     Prerequisites
@@ -70,6 +71,7 @@ The OpenCL SDK is essential if you plan to build your own models for the OpenCL 
 #RK3588 Setup
 
 This section guides you through setting up the RK3588 for running models using the OpenCL backend.
+
 #Installing Ubuntu 22.04
 
     Download Ubuntu 22.04 Image:
