@@ -55,18 +55,18 @@ MLC LLM is a universal deployment solution that allows efficient CPU/GPU code ge
 
 Before beginning the installation process, ensure that you have:
 
-    An RK3588 (RK3588 based Single Board Computer)
-    A stable internet connection
-    Basic knowledge of using the Linux command line
-    Physical access to the RK3588 for setup
+* An RK3588 (RK3588 based Single Board Computer)
+* A stable internet connection
+* Basic knowledge of using the Linux command line
+* Physical access to the RK3588 for setup
 
 #OpenCL SDK Installation
 
 The OpenCL SDK is essential if you plan to build your own models for the OpenCL backend. Follow the steps below to install the OpenCL SDK:
 
-    Access OpenCL’s GitHub Repository:
+Access OpenCL’s GitHub Repository:
 
-    Visit the OpenCL SDK GitHub Repository for detailed installation instructions and resources.
+Visit the OpenCL SDK GitHub Repository for detailed installation instructions and resources.
 
 #RK3588 Setup
 
@@ -74,23 +74,24 @@ This section guides you through setting up the RK3588 for running models using t
 
 #Installing Ubuntu 22.04
 
-    Download Ubuntu 22.04 Image:
+Download Ubuntu 22.04 Image:
 
-    Download the Ubuntu 22.04 image tailored for the RK3588 from here.
+Download the Ubuntu 22.04 image tailored for the RK3588 from here.
 
-    Flash Ubuntu to SD Card:
+Flash Ubuntu to SD Card:
 
-    Use a tool like balenaEtcher or Rufus to flash the downloaded image onto an SD card.
+Use a tool like balenaEtcher or Rufus to flash the downloaded image onto an SD card.
 
-    Boot RK3588:
+Boot RK3588:
 
-    Insert the SD card into your RK3588 and power it on. Follow the on-screen instructions to complete the initial setup.
+Insert the SD card into your RK3588 and power it on. Follow the on-screen instructions to complete the initial setup.
 
 #Installing Mali GPU Driver
 
 To enable the Mali GPU for OpenCL operations, install the Mali GPU driver.
 
-    Download libmali-g610.so:
+Download libmali-g610.so:
+
     cd /usr/lib
     sudo wget https://github.com/JeffyCN/mirrors/raw/libmali/lib/aarch64-linux-gnu/libmali-valhall-g610-g6p0-x11-wayland-gbm.so -O libmali-g610.so
 
@@ -98,55 +99,62 @@ Ensure Firmware File Exists:
 
 Verify if mali_csffw.bin exists in the /lib/firmware directory:
 
- cd /lib/firmware
- ls mali_csffw.bin
+    cd /lib/firmware
+    ls mali_csffw.bin
 
 If the file does not exist, download it:
 
- sudo wget https://github.com/JeffyCN/mirrors/raw/libmali/firmware/g610/mali_csffw.bin
+    sudo wget https://github.com/JeffyCN/mirrors/raw/libmali/firmware/g610/mali_csffw.bin
 
 #Configuring OpenCL ICD Loader
 
 Set up the OpenCL Installable Client Driver (ICD) loader to recognize the Mali GPU.
 
 Update Package List:
+    
     sudo apt update
 
 Install Mesa OpenCL ICD:
- sudo apt install mesa-opencl-icd -y
+    
+    sudo apt install mesa-opencl-icd -y
 
 Create OpenCL Vendors Directory:
- sudo mkdir -p /etc/OpenCL/vendors
+    
+    sudo mkdir -p /etc/OpenCL/vendors
 
 Add Mali ICD Configuration:
- echo "/usr/lib/libmali-g610.so" | sudo tee /etc/OpenCL/vendors/mali.icd
+
+    echo "/usr/lib/libmali-g610.so" | sudo tee /etc/OpenCL/vendors/mali.icd
 
 #Installing OpenCL Libraries
 
 Install the OpenCL development libraries required for compiling OpenCL applications.
- sudo apt install ocl-icd-opencl-dev -y
+
+    sudo apt install ocl-icd-opencl-dev -y
 
 #Installing Dependencies
 
 Install necessary dependencies for the Mali OpenCL backend.
- sudo apt install libxcb-dri2-0 libxcb-dri3-0 libwayland-client0 libwayland-server0 libx11-xcb1 -y
+
+    sudo apt install libxcb-dri2-0 libxcb-dri3-0 libwayland-client0 libwayland-server0 libx11-xcb1 -y
+
 #Verifying Installation with clinfo
 
 Install clinfo:
     sudo apt install clinfo -y
 
 Run clinfo to Validate Installation:
-clinfo
+    clinfo
 
 Expected Output:
 
 Look for GPU information similar to the following in the output:
-arm_release_ver: g13p0-01eac0, rk_so_ver: 3
-Number of platforms: 2
-Platform Name: ARM Platform
-Platform Vendor: ARM
-Platform Version: OpenCL 2.1 v1.g6p0-01eac0.2819f9d4dbe0b5a2f89c835d8484f9cd
-Platform Profile: FULL_PROFILE
+* arm_release_ver: g13p0-01eac0, rk_so_ver: 3
+* Number of platforms: 2
+* Platform Name: ARM Platform
+* Platform Vendor: ARM
+* Platform Version: OpenCL 2.1 v1.g6p0-01eac0.2819f9d4dbe0b5a2f89c835d8484f9cd
+* Platform Profile: FULL_PROFILE
 ...
 
     This output confirms that the OpenCL runtime and Mali GPU driver are correctly installed and recognized by the system.
@@ -155,10 +163,10 @@ Platform Profile: FULL_PROFILE
 
 If you encounter issues during the installation process, consider the following steps:
 
-    Check Network Connectivity: Ensure that your RK3588 has a stable internet connection for downloading packages and dependencies.
-    Verify File Downloads: Re-download any files if the download was interrupted or corrupted.
-    Review Command Outputs: Carefully read any error messages during command execution to identify missing dependencies or permissions issues.
-    Consult Logs: Check system logs for detailed error information using dmesg or reviewing logs in /var/log/.
+Check Network Connectivity: Ensure that your RK3588 has a stable internet connection for downloading packages and dependencies.
+Verify File Downloads: Re-download any files if the download was interrupted or corrupted.
+Review Command Outputs: Carefully read any error messages during command execution to identify missing dependencies or permissions issues.
+Consult Logs: Check system logs for detailed error information using dmesg or reviewing logs in /var/log/.
 
 #References
 
@@ -171,13 +179,6 @@ If you encounter issues during the installation process, consider the following 
     Ubuntu Official Documentation
 
 By following this comprehensive guide, you should be able to successfully set up GPU drivers and SDKs on your RK3588, enabling efficient OpenCL backend operations with MLC LLM.
-URL: https://ib.bsb.br/setting-up-gpu-drivers-on-rk3588
-Previous article
-Next article
-Previous in Tag
-No next in Tag
-Back to top 2025-08-21 09:44:48 #
 
     linux hardware>rockchip 
 
-⇔ ℹ infoBAG
